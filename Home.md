@@ -3,7 +3,7 @@ This library provides a complete Serverless Data Management library for Form.io 
 1. [Form Renderer](https://github.com/formio/ng2-formio/wiki/Form-Renderer) - The form renderer in Angular 2
 2. [Authentication](https://github.com/formio/ng2-formio/wiki/User-Authentication) - Allows an easy way to provide Form.io authentication into your application.
 3. [Resource](https://github.com/formio/ng2-formio/wiki/3.%29-Resource-Management) - A way to include the Resources within your application with full CRUDI support (Create, Read, Update, Delete, Index)
-4. Data Table (Grid) - A way to render data within a Table format, which includes pagination, sorting, etc.
+4. [Data Table (Grid)](https://github.com/formio/ng2-formio/wiki/4.%29-Data-Table-%28Grid%29) - A way to render data within a Table format, which includes pagination, sorting, etc.
 
 Before you get started, though, it is important to install this library within your application.
 
