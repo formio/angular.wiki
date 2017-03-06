@@ -213,3 +213,7 @@ export class MainComponent {
   }
 }
 ```
+
+Full Working Example
+-------------------
+For a full working application example of how this works, please take a look at the [Angular 2 App Starterkit](https://github.com/formio/ng2-app-starterkit) project.
