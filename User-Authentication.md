@@ -112,6 +112,7 @@ Once you have registered the module, the next thing you need to do is mount this
 ```ts
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { RouterModule, Routes } from '@angular/router';
 import { FormioModule } from 'ng2-formio';
 import { FormioAuthService, FormioAuthConfig } from 'ng2-formio/auth';
 import { MainComponent } from './main';
@@ -119,7 +120,13 @@ import { MainComponent } from './main';
 @NgModule({
   imports: [
     BrowserModule,
-    FormioModule
+    FormioModule,
+    RouterModule.forRoot([
+      {
+        path: 'auth',
+        loadChildren: './auth.module#AuthModule'
+      }
+    ])
   ],
   declarations: [
     MainComponent
@@ -148,6 +155,8 @@ import { MainComponent } from './main';
 })
 export class AppModule {}
 ```
+
+If you are using Webpack, then you will probably also need to install ```es6-promise-loader``` and ```angular2-load-children-loader```. See the [Angular 2 Starter Kit](https://github.com/formio/ng2-app-starterkit) application for an example of how this works with Webpack.
 
 Authentication Properties
 -------------------
