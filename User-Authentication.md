@@ -187,6 +187,29 @@ Now that you are able to provide your own authentication mechanism, you may also
 
 In order to register for these events, you can do as follows.
 
+**main.component.ts**
 ```ts
+import { Component } from '@angular/core';
+import { FormioAuthService } from 'ng2-formio/auth';
+import { AuthService } from '../config';
 
+@Component({
+  selector: 'formio-app',
+  template: require('./main.html')
+})
+export class MainComponent {
+  constructor() {
+    AuthService.onLogin.subscribe(() => {
+      location.href = '/';
+    });
+
+    AuthService.onLogout.subscribe(() => {
+      location.href = '/';
+    });
+
+    AuthService.onRegister.subscribe(() => {
+      location.href = '/';
+    });
+  }
+}
 ```
