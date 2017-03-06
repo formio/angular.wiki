@@ -1,5 +1,3 @@
-Angular 2 Form Rendering
-=========================
 The most important aspect of the Form.io platform is the ability to render a form dynamically within your application and then hook that form up to the REST API provided by the Form.io API platform. The Form Renderer within Form.io provides this capability.
 
 Installation
