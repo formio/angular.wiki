@@ -1,5 +1,3 @@
-Form.io Angular 2 Library
-===========================
 This library provides a way to build Serverless Data Management applications using the amazing [Angular](https://angular.io) framework. Within this library, there are several components that combine to create a robust Serverless application development experience. These components are as follows.
 
  - **[Form Renderer](https://github.com/formio/ng2-formio/wiki/Form-Renderer)** - The form renderer in Angular 2
