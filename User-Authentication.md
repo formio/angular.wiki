@@ -4,8 +4,8 @@ Now that you have rendered a form, you will probably want to allow your users to
 ```ts
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormioModule } from 'ng2-formio';
-import { FormioAuthService, FormioAuthConfig } from 'ng2-formio/auth';
+import { FormioModule } from 'angular-formio';
+import { FormioAuthService, FormioAuthConfig } from 'angular-formio/auth';
 import { MainComponent } from './main';
 
 @NgModule({
@@ -52,7 +52,7 @@ To provide some routes for your users to authenticate, it is first important to 
 ```ts
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FormioAuth, FormioAuthRoutes } from 'ng2-formio/auth';
+import { FormioAuth, FormioAuthRoutes } from 'angular-formio/auth';
 @NgModule({
   imports: [
     FormioAuth,
@@ -67,7 +67,7 @@ What this allows us to do is create a new route which will load the User Login a
 ```ts
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FormioAuth, FormioAuthService, FormioAuthRoutes, FormioAuthLoginComponent } from 'ng2-formio/auth';
+import { FormioAuthModule, FormioAuthService, FormioAuthRoutes, FormioAuthLoginComponent } from 'angular-formio/auth';
 
 @Component({
   template:
@@ -81,7 +81,7 @@ export class UserLoginComponent extends FormioAuthLoginComponent {
 
 @NgModule({
   imports: [
-    FormioAuth,
+    FormioAuthModule,
     RouterModule.forChild(FormioAuthRoutes({
       login: UserLoginComponent
     }))
@@ -99,8 +99,8 @@ Once you have registered the module, the next thing you need to do is mount this
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule, Routes } from '@angular/router';
-import { FormioModule } from 'ng2-formio';
-import { FormioAuthService, FormioAuthConfig } from 'ng2-formio/auth';
+import { FormioModule } from 'angular-formio';
+import { FormioAuthService, FormioAuthConfig } from 'angular-formio/auth';
 import { MainComponent } from './main';
 
 @NgModule({
@@ -142,7 +142,7 @@ import { MainComponent } from './main';
 export class AppModule {}
 ```
 
-If you are using Webpack, then you will probably also need to install ```es6-promise-loader``` and ```angular2-load-children-loader```. See the [Angular 2 Starter Kit](https://github.com/formio/ng2-app-starterkit) application for an example of how this works with Webpack.
+If you are using Webpack, then you will probably also need to install ```es6-promise-loader``` and ```angular2-load-children-loader```. See the [Angular 2 Starter Kit](https://github.com/formio/angular-app-starterkit) application for an example of how this works with Webpack.
 
 Authentication Properties
 -------------------
@@ -177,7 +177,7 @@ In order to register for these events, you can do as follows.
 ```ts
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormioAuthService } from 'ng2-formio/auth';
+import { FormioAuthService } from 'angular-formio/auth';
 
 @Component({
   selector: 'formio-app',
@@ -202,4 +202,4 @@ export class MainComponent {
 
 Full Working Example
 -------------------
-For a full working application example of how this works, please take a look at the [Angular 2 App Starterkit](https://github.com/formio/ng2-app-starterkit) project.
+For a full working application example of how this works, please take a look at the [Angular 2 App Starterkit](https://github.com/formio/angular-app-starterkit) project.
