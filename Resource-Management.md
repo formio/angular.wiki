@@ -8,7 +8,7 @@ To get started, you will first need to create a separate module for each Resourc
 ```ts
 import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResourceModule,
@@ -17,11 +17,13 @@ import {
   FormioResourceService
 } from 'angular-formio/resource';
 
+const resourceRoutes: Routes = FormioResourceRoutes();
+
 @NgModule({
   imports: [
     CommonModule,
     FormioResourceModule,
-    RouterModule.forChild(FormioResourceRoutes())
+    RouterModule.forChild(resourceRoutes)
   ],
   providers: [
     FormioResourceService,
@@ -47,7 +49,7 @@ Now let's suppose that you wish to provide your own custom component for the Use
 ```ts
 import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResourceModule,
@@ -89,13 +91,15 @@ export class UserViewComponent extends FormioResourceViewComponent {
   }
 }
 
+const resourceRoutes: Routes = FormioResourceRoutes({
+  view: UserViewComponent
+});
+
 @NgModule({
   imports: [
     CommonModule,
     FormioResourceModule,
-    RouterModule.forChild(FormioResourceRoutes({
-      view: UserViewComponent
-    }))
+    RouterModule.forChild(resourceRoutes)
   ],
   providers: [
     FormioResourceService,
@@ -160,7 +164,7 @@ Once you have that project created, you can now establish the nesting of resourc
 ```ts
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResourceModule,
@@ -169,11 +173,13 @@ import {
   FormioResourceService
 } from 'angular-formio/resource';
 
+const resourceRoutes: Routes = FormioResourceRoutes();
+
 @NgModule({
   imports: [
     CommonModule,
     FormioResourceModule,
-    RouterModule.forChild(FormioResourceRoutes())
+    RouterModule.forChild(resourceRoutes)
   ],
   providers: [
     FormioResourceService,
@@ -205,7 +211,7 @@ import {
   FormioResourceComponent
 } from 'angular-formio/resource';
 
-let eventResourceRoutes: Routes = FormioResourceRoutes();
+const eventResourceRoutes: Routes = FormioResourceRoutes();
 eventResourceRoutes[2].children.push({
   path: 'activity',
   loadChildren: 'es6-promise-loader?,[name]!../activity/activity.module#ActivityResource'
