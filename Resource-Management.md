@@ -9,7 +9,6 @@ To get started, you will first need to create a separate module for each Resourc
 import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { AppConfig } from './config';
 import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResourceModule,
@@ -49,10 +48,9 @@ Now let's suppose that you wish to provide your own custom component for the Use
 import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { AppConfig } from '../../../config';
 import { FormioAppConfig } from 'angular-formio';
 import {
-  FormioResource,
+  FormioResourceModule,
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceViewComponent,
@@ -94,7 +92,7 @@ export class UserViewComponent extends FormioResourceViewComponent {
 @NgModule({
   imports: [
     CommonModule,
-    FormioResource,
+    FormioResourceModule,
     RouterModule.forChild(FormioResourceRoutes({
       view: UserViewComponent
     }))
@@ -163,10 +161,9 @@ Once you have that project created, you can now establish the nesting of resourc
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { AppConfig } from '../../../config';
 import { FormioAppConfig } from 'angular-formio';
 import {
-  FormioResource,
+  FormioResourceModule,
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService
@@ -175,7 +172,7 @@ import {
 @NgModule({
   imports: [
     CommonModule,
-    FormioResource,
+    FormioResourceModule,
     RouterModule.forChild(FormioResourceRoutes())
   ],
   providers: [
@@ -199,10 +196,9 @@ export class ActivityResource {}
 import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes, ActivatedRoute } from '@angular/router';
-import { AppConfig } from '../../../config';
 import { FormioAppConfig } from 'angular-formio';
 import {
-  FormioResource,
+  FormioResourceModule,
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService,
@@ -218,7 +214,7 @@ eventResourceRoutes[2].children.push({
 @NgModule({
   imports: [
     CommonModule,
-    FormioResource,
+    FormioResourceModule,
     RouterModule.forChild(eventResourceRoutes)
   ],
   declarations: [
