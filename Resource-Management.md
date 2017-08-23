@@ -10,6 +10,7 @@ import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AppConfig } from './config';
+import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResourceModule,
   FormioResourceRoutes,
@@ -25,11 +26,13 @@ import {
   ],
   providers: [
     FormioResourceService,
-    {provide: FormioResourceConfig, useValue: {
+    {provide: FormioAppConfig, useValue: {
       app: {
         appUrl: 'https://myproject.form.io',
         apiUrl: 'https://api.form.io'
-      },
+      }
+    }},
+    {provide: FormioResourceConfig, useValue: {
       name: 'user',
       form: 'user'
     }}
@@ -49,6 +52,7 @@ import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AppConfig } from '../../../config';
+import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResource,
   FormioResourceRoutes,
@@ -99,11 +103,13 @@ export class UserViewComponent extends FormioResourceViewComponent {
   ],
   providers: [
     FormioResourceService,
-    {provide: FormioResourceConfig, useValue: {
+    {provide: FormioAppConfig, useValue: {
       app: {
         appUrl: 'https://myproject.form.io',
         apiUrl: 'https://api.form.io'
-      },
+      }
+    }},
+    {provide: FormioResourceConfig, useValue: {
       name: 'user',
       form: 'user'
     }}
@@ -162,6 +168,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AppConfig } from '../../../config';
+import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResource,
   FormioResourceRoutes,
@@ -177,6 +184,12 @@ import {
   ],
   providers: [
     FormioResourceService,
+    {provide: FormioAppConfig, useValue: {
+      app: {
+        appUrl: 'https://myproject.form.io',
+        apiUrl: 'https://api.form.io'
+      }
+    }},
     {provide: FormioResourceConfig, useValue: {
       name: 'activity',
       form: 'activity',
@@ -193,6 +206,7 @@ import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes, ActivatedRoute } from '@angular/router';
 import { AppConfig } from '../../../config';
+import { FormioAppConfig } from 'angular-formio';
 import {
   FormioResource,
   FormioResourceRoutes,
@@ -218,6 +232,12 @@ eventResourceRoutes[2].children.push({
   ],
   providers: [
     FormioResourceService,
+    {provide: FormioAppConfig, useValue: {
+      app: {
+        appUrl: 'https://myproject.form.io',
+        apiUrl: 'https://api.form.io'
+      }
+    }},
     {provide: FormioResourceConfig, useValue: {
       name: 'event',
       form: 'event'
