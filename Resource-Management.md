@@ -27,10 +27,8 @@ import {
   providers: [
     FormioResourceService,
     {provide: FormioAppConfig, useValue: {
-      app: {
-        appUrl: 'https://myproject.form.io',
-        apiUrl: 'https://api.form.io'
-      }
+      appUrl: 'https://myproject.form.io',
+      apiUrl: 'https://api.form.io'
     }},
     {provide: FormioResourceConfig, useValue: {
       name: 'user',
@@ -104,10 +102,8 @@ export class UserViewComponent extends FormioResourceViewComponent {
   providers: [
     FormioResourceService,
     {provide: FormioAppConfig, useValue: {
-      app: {
-        appUrl: 'https://myproject.form.io',
-        apiUrl: 'https://api.form.io'
-      }
+      appUrl: 'https://myproject.form.io',
+      apiUrl: 'https://api.form.io'
     }},
     {provide: FormioResourceConfig, useValue: {
       name: 'user',
@@ -185,10 +181,8 @@ import {
   providers: [
     FormioResourceService,
     {provide: FormioAppConfig, useValue: {
-      app: {
-        appUrl: 'https://myproject.form.io',
-        apiUrl: 'https://api.form.io'
-      }
+      appUrl: 'https://myproject.form.io',
+      apiUrl: 'https://api.form.io'
     }},
     {provide: FormioResourceConfig, useValue: {
       name: 'activity',
@@ -233,10 +227,8 @@ eventResourceRoutes[2].children.push({
   providers: [
     FormioResourceService,
     {provide: FormioAppConfig, useValue: {
-      app: {
-        appUrl: 'https://myproject.form.io',
-        apiUrl: 'https://api.form.io'
-      }
+      appUrl: 'https://myproject.form.io',
+      apiUrl: 'https://api.form.io'
     }},
     {provide: FormioResourceConfig, useValue: {
       name: 'event',
