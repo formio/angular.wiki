@@ -5,7 +5,7 @@ Installation
 As mentioned in the previous section, to use this library within your project, you will first need to install it as a dependency.
 
 ```
-npm install --save ng2-formio
+npm install --save angular-formio
 ```
 
 Once you have the module installed, you will now need to include the form renderer within your application by adding the ```FormioModule``` as a dependency within your application as follows.
@@ -13,7 +13,7 @@ Once you have the module installed, you will now need to include the form render
 ```ts
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormioModule } from 'ng2-formio';
+import { FormioModule } from 'angular-formio';
 import { MainComponent } from './main';
 
 @NgModule({
@@ -174,7 +174,7 @@ The following inputs are accepted.
     </tr>
     <tr>
         <td>service</td>
-        <td>Your own instance of the <a href="https://github.com/formio/ng2-formio/blob/master/src/formio.service.ts">FormioService</a> object to perform the requests.</td>
+        <td>Your own instance of the <a href="https://github.com/formio/angular-formio/blob/master/src/formio.service.ts">FormioService</a> object to perform the requests.</td>
     </tr>
     <tr>
         <td>readOnly</td>
