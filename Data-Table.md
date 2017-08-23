@@ -15,7 +15,7 @@ import { NgModule, Component } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main';
-import { FormioGrid } from 'ng2-formio/grid';
+import { FormioGridModule } from 'angular-formio/grid';
 import { AppConfig, AuthConfig, AuthService } from '../config';
 
 export const routes: Routes = [
@@ -37,7 +37,7 @@ export const routes: Routes = [
 
 @NgModule({
   imports: [
-    FormioGrid,
+    FormioGridModule,
     RouterModule.forRoot(routes)
   ],
   declarations: [
