@@ -11,16 +11,16 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AppConfig } from './config';
 import {
-  FormioResource,
+  FormioResourceModule,
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService
-} from 'ng2-formio/resource';
+} from 'angular-formio/resource';
 
 @NgModule({
   imports: [
     CommonModule,
-    FormioResource,
+    FormioResourceModule,
     RouterModule.forChild(FormioResourceRoutes())
   ],
   providers: [
@@ -55,7 +55,7 @@ import {
   FormioResourceConfig,
   FormioResourceViewComponent,
   FormioResourceService
-} from 'ng2-formio/resource';
+} from 'angular-formio/resource';
 
 @Component({
   template:
@@ -124,7 +124,7 @@ The last thing that needs to be done is that the User resource needs to be "moun
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule, Routes } from '@angular/router';
-import { FormioModule } from 'ng2-formio';
+import { FormioModule } from 'angular-formio';
 import { MainComponent } from './main';
 
 @NgModule({
@@ -152,7 +152,7 @@ Nested (hierarchical) Resources
 -------------------
 Within this library, you can also created Nested, or Hierarchical Resources. This is useful if you wish to have some resources be the child of other resources. An example of this would be if you were creating an Event management system, you may wish to have Activities available for that Event. You would, therefore, create an Event Resource within Form.io, and then Create an Activity resource that has the Event Resource Field that points to its parent. If you wish to create a project with this configuration, then you can go to https://portal.form.io, and use this project.json as your template when creating your project.
 
-https://github.com/formio/ng2-app-starterkit/blob/master/src/project.json
+https://github.com/formio/angular-app-starterkit/blob/master/src/project.json
 
 Once you have that project created, you can now establish the nesting of resources by first creating the Event resource as well as the Activity resource.
 
@@ -167,7 +167,7 @@ import {
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService
-} from 'ng2-formio/resource';
+} from 'angular-formio/resource';
 
 @NgModule({
   imports: [
@@ -199,7 +199,7 @@ import {
   FormioResourceConfig,
   FormioResourceService,
   FormioResourceComponent
-} from 'ng2-formio/resource';
+} from 'angular-formio/resource';
 
 let eventResourceRoutes: Routes = FormioResourceRoutes();
 eventResourceRoutes[2].children.push({
@@ -229,8 +229,8 @@ export class EventResource {}
 
 Notice in the Activity Resource declaration, that we provide the ```parents``` parameter to the ```FormioResourceConfig```. This is what establishes the hierarchy and tells the Activity resource to ensure that the Event resource is loaded and populated when filling out the forms and viewing the indexes.
 
-For a full working example of how this works, take a look at the [NG2 App Starterkit](https://github.com/formio/ng2-app-starterkit)
+For a full working example of how this works, take a look at the [Angular App Starterkit](https://github.com/formio/angular-app-starterkit)
 
 Full Working Example
 -------------------
-For a full working application example of how this works, please take a look at the [Angular 2 App Starterkit](https://github.com/formio/ng2-app-starterkit) project.
+For a full working application example of how this works, please take a look at the [Angular App Starterkit](https://github.com/formio/angular-app-starterkit) project.
