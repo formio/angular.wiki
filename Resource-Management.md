@@ -42,7 +42,7 @@ export class UserResource {}
 
 This will register all of the CRUDI routes within the UserResource class so that they can be provided within the application.
 
-Custom Components
+Custom Resource Components
 --------------------
 Now let's suppose that you wish to provide your own custom component for the User view page where you provide your own template, as well as introduce your own business logic. You can do this by simply extending the ```FormioResourceViewComponent``` class and then adding it to the route registration like so.
 
