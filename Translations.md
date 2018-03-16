@@ -10,8 +10,7 @@ import { createForm } from 'formiojs';
 
 @Component({
   selector: 'app-index',
-  template: <div id="formio"></div>',
-  styleUrls: ['./index.component.scss']
+  template: <div id="formio"></div>'
 })
 
 export class IndexComponent implements OnInit {
