@@ -3,3 +3,4 @@
 2. [User Authentication](https://github.com/formio/angular-formio/wiki/User-Authentication)
 3. [Resource Management](https://github.com/formio/angular-formio/wiki/Resource-Management)
 4. [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
+5. [Data Table](https://github.com/formio/angular-formio/wiki/Translations)
