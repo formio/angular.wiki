@@ -28,6 +28,9 @@ ngOnInit() {
     createForm(document.getElementById('formio'), this.formURL, {
       language: 'en',  i18n: { 'en': { Submit: 'Complete' } }
     }).then(function(form) {
+      window.setLanguage = function (lang) {
+        form.language = lang;
+      };
       form.i18next.options.resources.es = {
         translation : {
           'Submit' : 'Enviar',
