@@ -9,7 +9,9 @@ import { Component, OnInit } from '@angular/core';
 import { createForm } from 'formiojs';
 
 @Component({
-  template: 'template: '<div id="formio"></div>'
+  selector: 'app-index',
+  template: <div id="formio"></div>',
+  styleUrls: ['./index.component.scss']
 })
 
 export class IndexComponent implements OnInit {
