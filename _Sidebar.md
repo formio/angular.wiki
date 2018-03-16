@@ -2,5 +2,5 @@
 1. [Form Renderer](https://github.com/formio/angular-formio/wiki/Form-Renderer)
 2. [User Authentication](https://github.com/formio/angular-formio/wiki/User-Authentication)
 3. [Resource Management](https://github.com/formio/angular-formio/wiki/Resource-Management)
-4. [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
-5. [Data Table](https://github.com/formio/angular-formio/wiki/Translations)
+4. [Translations](https://github.com/formio/angular-formio/wiki/Translations)
+5. [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
