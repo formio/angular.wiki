@@ -8,6 +8,10 @@ To get underway either launch an existing Angular 2+ application or create a new
 import { Component, OnInit } from '@angular/core';
 import { createForm } from 'formiojs';
 
+declare global {
+  interface Window { setLanguage: any; }
+}
+
 @Component({
   selector: 'app-index',
   template: <div id="formio"></div>'
@@ -42,13 +46,11 @@ ngOnInit() {
       };
 
       form.on('makeEnglish', function () {
-        form.language = 'en';
-        form.redraw();
+        window.setLanguage('en');
       });
 
       form.on('makeSpanish', function () {
-        form.language = 'es';
-        form.redraw();
+        window.setLanguage('es');
       });
     });
   }
@@ -217,7 +219,6 @@ Feel free to replace the this.formURL with a component object
     }
   ]
 }
-
 ```
 
 
