@@ -31,6 +31,7 @@ ngOnInit() {
       window.setLanguage = function (lang) {
         form.language = lang;
       };
+
       form.i18next.options.resources.es = {
         translation : {
           'Submit' : 'Enviar',
