@@ -1,7 +1,7 @@
 Formio.js uses i18n, a lightweight translation module, to allow users add and manipulate a forms language output. To learn more about accomplish using just formio.js check out those [docs here]( https://github.com/formio/formio.js/wiki/Translations). This example goes one step further, leveraging in form event listeners to change form elements via inside an Angular 2+ application. 
 
 ## Project Context 
-Either launch an existing Angular 2+ application or create a new Angular project by following the [getting started](https://angular.io/guide/quickstart) guide. The angular-formio [wiki home](https://github.com/formio/angular-formio/wiki) has additional instructions on how to properly install and import ```angular-formio```and the ```FormioModule``` into the ```app.module.ts```. The project will require these modules to render the form JSON. Translation are set at run-time and can be swapped out at will without redrawing the form object. 
+Either launch an existing Angular 2+ application or create a new Angular project by following the [getting started](https://angular.io/guide/quickstart) guide. The angular-formio [wiki home](https://github.com/formio/angular-formio/wiki) has additional instructions on how to properly install and import ```angular-formio```and the ```FormioModule``` into the ```app.module.ts```. The project will require these modules to render the form JSON. Translation can be set at run-time, added after the fact, and can be swapped out at will without redrawing the form object. 
 
 **example.component.ts**
 ```ts
