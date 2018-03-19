@@ -14,7 +14,7 @@ declare global {
 
 @Component({
   selector: 'app-index',
-  template: <div id="formio"></div>'
+  template: '<div id="formio"></div>'
 })
 
 export class IndexComponent implements OnInit {
