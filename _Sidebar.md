@@ -4,4 +4,4 @@
   * [Resource Management](https://github.com/formio/angular-formio/wiki/Resource-Management)
   * [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
   * [Translations](https://github.com/formio/angular-formio/wiki/Translations)
-    * [Phraseapp](https://github.com/formio/formio.js/wiki/Phraseapp)
+    * [Phraseapp](https://github.com/formio/angular-formio/wiki/Phraseapp)
