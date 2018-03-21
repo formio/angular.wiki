@@ -1,238 +1,115 @@
 To get started using Phraseapp as an in-Context Editor for Angular 2+ applications extents the ([ngx-translate](https://github.com/ngx-translate/core) module with [ngx-translate-phraseapp](https://github.com/phrase/ngx-translate-phraseapp)
 
 ## Prerequisites
-To get started please add the following modules to your application:
+To get started please add the Require packages to your application:
 ```js
-using: https://github.com/ngx-translate/core 
+include: https://github.com/ngx-translate/core 
 -- npm install @ngx-translate/core --save
-using: https://github.com/phrase/ngx-translate-phraseapp
+include: https://github.com/phrase/ngx-translate-phraseapp
 -- npm install ngx-translate-phraseapp --save
-using: https://github.com/ngx-translate/http-loader 
+include: https://github.com/ngx-translate/http-loader 
 -- npm install @ngx-translate/http-loader --save
 ```
+## app.module.ts
+import the following modules:
 
-**example.component.ts**
 ```ts
-import { Component, OnInit } from '@angular/core';
-import { createForm } from 'formiojs';
+import { HttpClient } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
+import { TranslateModule } from '@ngx-translate/core';
+import { TranslateLoader } from '@ngx-translate/core';
+import { TranslateCompiler } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { PhraseAppCompiler } from 'ngx-translate-phraseapp';
+```
 
-declare global {
-  interface Window { setLanguage: any; }
+Next, create a factory to handle the return from the TranslateHttpLoader.
+
+```ts
+// AoT requires an exported function for factories
+export function HttpLoaderFactory(http: HttpClient) {
+    return new TranslateHttpLoader(http);
 }
+```
 
+Import, the Translate Module and corresponding loaders. 
+
+```ts
+imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      },
+      compiler: {
+        provide: TranslateCompiler,
+        useClass: PhraseAppCompiler
+      }
+    }),
+  ],
+```
+
+## example.component.ts
+
+import these modules to whichever component will handle the initialization of the Phraseapp in-context-editor
+
+```js
+import { createForm } from 'formiojs';
+import { PhraseAppCompiler } from 'ngx-translate-phraseapp';
+import { initializePhraseAppEditor } from 'ngx-translate-phraseapp';
+import { TranslateService } from '@ngx-translate/core';
+```
+with all the configuration out the way simple create a standard Component that includes a Phraseapp Configuration. 
+
+```js
 @Component({
-  selector: 'app-index',
-  template: '<div id="formio"></div>'
+  selector: 'app-phraseapp',
+  template: '<div id="Phraseapp"></div>',
 })
+export class ExampleComponent implements OnInit {
+  phraseConfig: object;
+  formDefinition: object;
 
-export class IndexComponent implements OnInit {
-  formURL: string;
-  
-  constructor() {
-    this.formURL = 'https://wzddkgsfhfvtlmv.form.io/translations';
+  constructor(translate: TranslateService) {
+    translate.setDefaultLang('en');
+
+    this.phraseConfig = {
+      projectId: '<YourProjectId>',
+      phraseEnabled: true,
+      prefix: '[[__',
+      suffix: '__]]',
+    };
+
+    initializePhraseAppEditor(this.phraseConfig);
+    this.formDefinition = {
+      components: [{
+        type: 'textfield',
+        key: 'firstName',
+        label: '[[__phrase_first_name_label__]]',
+        placeholder: '[[__phrase_first_name_placeholder__]]',
+        input: true
+      }, {
+        type: 'textfield',
+        key: 'lastName',
+        label: '[[__phrase_last_name_label__]]',
+        placeholder: '[[__phrase_last_name_placeholder__]]',
+        input: true
+      }, {
+        type: 'button',
+        action: 'submit',
+        label: '[[__phrase_submit__]]',
+        theme: 'primary'
+      }]
+    };
   }
 
-ngOnInit() {
-    createForm(document.getElementById('formio'), this.formURL, {
-      language: 'en',  i18n: { 'en': { Submit: 'Complete' } }
-    }).then(function(form) {
-      window.setLanguage = function (lang) {
-        form.language = lang;
-      };
-
-      form.i18next.options.resources.es = {
-        translation : {
-          'Submit' : 'Enviar',
-          'Language' : 'Idioma',
-          'Your Name' : 'Tu nombre',
-          'Translations' : 'Traducciones',
-          'Must Match Other Field' : 'Debe coincidir con otro campo',
-          'Unique Email Address' : 'Dirección de correo electrónico única',
-          'Please correct all errors before submitting.' : 'Por favor, corrija todos los errores antes de enviar.',
-          'Matching Text Field' : 'Campo de texto coincidente',
-          'Confirm Text Field' : 'Confirmar campo de texto',
-          required : '{{field}} es requerido.',
-          invalid_email: '{{field}} debe ser un correo electrónico válido.',
-          error : 'Por favor, corrija los siguientes errores antes de enviar.'
-        }
-      };
-
-      form.on('makeEnglish', function () {
-        window.setLanguage('en');
-      });
-
-      form.on('makeSpanish', function () {
-        window.setLanguage('es');
-      });
+  ngOnInit() {
+    createForm(document.getElementById('Phraseapp'), this.formDefinition, {
+      readOnly: false,
     });
   }
 }
 ```
-Alternatively, users can set the language based on the operator’s browser settings.
 
-```ts
-form.language = window.navigator.language.substring(0, 2);
-```
-
-## Form Defaults
-Here is a list of some helpful defaults:
-
-```ts
-{
-  error : "Please fix the following errors before submitting.",
-  invalid_date :"{{field}} is not a valid date."
-  invalid_email : "{{field}} must be a valid email."
-  invalid_regex : "{{field}} does not match the pattern {{regex}}."
-  mask : "{{field}} does not match the mask."
-  max : "{{field}} cannot be greater than {{max}}."
-  maxLength : "{{field}} must be shorter than {{length}} characters."
-  min : "{{field}} cannot be less than {{min}}."
-  minLength : "{{field}} must be longer than {{length}} characters."
-  next : "Next"
-  pattern : "{{field}} does not match the pattern {{pattern}}"
-  previous : "Previous"
-  required : "{{field}} is required"
-}
-```
-
-## Manual Definition 
-Feel free to replace the this.formURL with a component object
-
-```ts
-{
-  components: [
-    {
-      key: "panel2",
-      title: "Language",
-      theme: "default",
-      components: [
-        {
-          key: "panel2Table",
-          numRows: 1,
-          numCols: 2,
-          rows: [
-            [
-              {
-                components: [
-                  {
-                    input: true,
-                    label: "English",
-                    key: "panel2TableEnglish",
-                    size: "md",
-                    action: "event",
-                    theme: "primary",
-                    type: "button",
-                    event: "makeEnglish"
-                  }
-                ]
-              },
-              {
-                components: [
-                  {
-                    input: true,
-                    label: "Spanish",
-                    key: "panel2TableSpanish",
-                    size: "md",
-                    action: "event",
-                    theme: "primary",
-                    type: "button",
-                    event: "makeSpanish"
-                  }
-                ]
-              }
-            ]
-          ],
-          type: "table",
-          label: "panel2Table",
-          customClass: "custom-table"
-        }
-      ],
-      type: "panel",
-      breadcrumb: "default",
-      label: "panel2"
-    },
-    {
-      key: "panel",
-      title: "Translations",
-      theme: "default",
-      components: [
-        {
-          input: true,
-          label: "Your Name",
-          key: "yourName",
-          validate: {
-            required: true
-          },
-          type: "textfield"
-        },
-        {
-          input: true,
-          inputType: "email",
-          label: "Unique Email Address",
-          key: "uniqueEmailAddress",
-          unique: true,
-          type: "email",
-          validate: {
-            required: true
-          }
-        },
-        {
-          label: "Columns",
-          key: "columns",
-          columns: [
-            {
-              components: [
-                {
-                  autofocus: false,
-                  input: true,
-                  tableView: true,
-                  inputType: "text",
-                  label: "Matching Text Field",
-                  key: "matchingTextField",
-                  validate: {
-                    required: true
-                  },
-                  type: "textfield"
-                }
-              ],
-              width: 6
-            },
-            {
-              components: [
-                {
-                  input: true,
-                  inputType: "text",
-                  label: "Confirm Text Field",
-                  key: "confirmTextField",
-                  validate: {
-                    required: true,
-                    custom: "valid = (input === data.matchingTextField) ? true : 'Must Match Other Field';"
-                  },
-                  type: "textfield",
-                  labelPosition: "top",
-                  customError: "Unexpected end of input"
-                }
-              ],
-              width: 6
-            }
-          ],
-          type: "columns"
-        }
-      ],
-      type: "panel"
-    },
-    {
-      input: true,
-      label: "Submit",
-      key: "submit",
-      action: "submit",
-      theme: "primary",
-      type: "button"
-    }
-  ]
-}
-```
-
-
-
-
+Remember to update configuration with a project Id that matches the login credentials created at [Phraseapp.com](https://phraseapp.com/account/login). Once all locales and been defined and translated, disable the editor and download  the locales either from the Phraseapp website itself or via their CLI. Include them in the application and then simply utilizes the JSON output in conjunction with i18n. form more information regarding Phraseapp config please reference their [official documentation](https://phraseapp.com/docs/guides/in-context-editor/configure/). 
