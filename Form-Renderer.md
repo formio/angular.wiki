@@ -283,7 +283,8 @@ As an example, if you wish to dynamically alter the form after it is rendered, y
 
 ```js
 @Component({
-
+  ...
+  ...
 })
 export class MyComponent implements OnInit {
   ngOnInit() {
