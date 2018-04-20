@@ -173,6 +173,10 @@ The following inputs are accepted.
         <td>The submission JSON to pre-poulate the form. Example: <code>[submission]='{"data": {"name": "Joe Smith"}}'</code></td>
     </tr>
     <tr>
+        <td>refresh</td>
+        <td>This allows you to refresh the form or the submission that is rendered within the renderer. See the section on Updating form and submissions below.</td>
+    </tr>
+    <tr>
         <td>service</td>
         <td>Your own instance of the <a href="https://github.com/formio/angular-formio/blob/master/src/formio.service.ts">FormioService</a> object to perform the requests.</td>
     </tr>
@@ -268,6 +272,42 @@ You may also wish to provide your own custom error.
   }
 }'></formio>
 ```
+### Updating forms and submissions
+To update the form or the submission within the Angular renderer, you will need to pass along the **refresh** input property when rendering the form. The value of the refresh property will be an event emitter that will emit a FormioRefreshValue value that will update either the submission or the form. 
+
+As an example, if you wish to dynamically alter the form after it is rendered, you can do the following.
+
+```html
+<formio [form]="myForm" [refresh]="refreshForm"></formio>
+```
+
+```js
+@Component({
+
+})
+export class MyComponent implements OnInit {
+  ngOnInit() {
+    this.myForm = {
+      components: [....];
+    };
+    this.refreshForm = new EventEmitter();
+  }
+
+  changeForm() {
+    this.myForm.components.push({
+      type: 'textfield',
+      label: 'New Field',
+      key: 'newField',
+      input: true
+    });
+    this.refreshForm.emit({
+      property: 'form',
+      value: this.myForm
+    });
+  }
+}
+```
+
 
 Outputs (Events)
 ------------
