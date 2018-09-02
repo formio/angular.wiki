@@ -1,6 +1,7 @@
 ### [Home](https://github.com/formio/angular-formio/wiki)
   * [Form Renderer](https://github.com/formio/angular-formio/wiki/Form-Renderer)
   * [Form Builder](https://github.com/formio/angular-formio/wiki/Form-Builder)
+  * [Form Manager](https://github.com/formio/angular-formio/wiki/Form-Manager)
   * [User Authentication](https://github.com/formio/angular-formio/wiki/User-Authentication)
   * [Resource Management](https://github.com/formio/angular-formio/wiki/Resource-Management)
   * [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
