@@ -48,3 +48,31 @@ The following outputs are accepted.
         <td>Tells you when the form builder values have changed.</td>
     </tr>
 </table>
+
+### Example
+The following will render a form builder into your application and also show all of the schema of the form as it is built.
+
+```html
+<form-builder [form]="form" (change)="onChange($event)"></form-builder>
+<div class="well jsonviewer">
+  <pre id="json"><code class="language-json" #json></code></pre>
+</div>
+```
+
+```js
+@Component({
+  ...
+  ...
+})
+export class BuilderComponent {
+  @ViewChild('json') jsonElement?: ElementRef;
+  public form: Object = {
+    components: []
+  };
+
+  onChange(event) {
+    this.jsonElement.nativeElement.innerHTML = '';
+    this.jsonElement.nativeElement.appendChild(document.createTextNode(JSON.stringify(event.form, null, 4)));
+  }
+}
+```
