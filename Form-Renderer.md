@@ -341,8 +341,41 @@ export class MyComponent implements OnInit {
       input: true
     });
     this.refreshForm.emit({
-      property: 'form',
-      value: this.myForm
+      form: this.myForm
+    });
+  }
+}
+```
+
+If you wish to update both the form and submission, you can provide it as follows.
+
+```js
+@Component({
+  ...
+  ...
+})
+export class MyComponent implements OnInit {
+  ngOnInit() {
+    this.myForm = {
+      components: [....];
+    };
+    this.refreshForm = new EventEmitter();
+  }
+
+  changeForm() {
+    this.myForm.components.push({
+      type: 'textfield',
+      label: 'New Field',
+      key: 'newField',
+      input: true
+    });
+    this.refreshForm.emit({
+      form: this.myForm,
+      submission: {
+        data: {
+          newField: 'Testing'
+        }
+      }
     });
   }
 }
