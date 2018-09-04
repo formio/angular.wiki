@@ -32,3 +32,19 @@ The following inputs are accepted.
         <td>The Options that will be passed to the FormBuilder class in the core renderer.</td>
     </tr>
 </table>
+
+### Outputs
+The following outputs are accepted.
+
+<table>
+    <thead>
+        <tr>
+        <th>Name</th>
+        <th>Description</th>
+        </tr>
+    </thead>
+    <tr>
+        <td>change</td>
+        <td>Tells you when the form builder values have changed.</td>
+    </tr>
+</table>
