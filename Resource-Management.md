@@ -130,6 +130,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule, Routes } from '@angular/router';
 import { FormioModule } from 'angular-formio';
 import { MainComponent } from './main';
+import { UserResource } from './user/user.module';
 
 @NgModule({
   imports: [
@@ -138,7 +139,7 @@ import { MainComponent } from './main';
     RouterModule.forRoot([
       {
         path: 'user',
-        loadChildren: './user.module#UserResource'
+        loadChildren: () => UserResource
       }
     ])
   ],
