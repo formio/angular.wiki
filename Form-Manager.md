@@ -9,7 +9,7 @@ The Form Manager is a complete Form Manager application that can be embedded wit
  - Editing submissions
  - Deleting submissions.
 
-This manager application can be added to your application using the following module.
+This manager application can be added to your application using the following declarations.
 
 ```js
 import { NgModule } from '@angular/core';
@@ -24,10 +24,18 @@ import { FormManagerModule, FormManagerService, FormManagerConfig } from 'angula
         loadChildren: () => FormManagerModule.forChild()
       }
     ])
+  ],
+  providers: [
+    FormManagerService,
+    {provide: FormManagerConfig, useValue: {
+      tag: 'common'
+    }},
   ]
 })
 export class MyModule {}
 ```
+
+Notice we provide no only the lazy loaded ***FormManagerModule***, but we also need to provide the ***FormManagerService*** along with the ***FormManagerConfig*** which we can provide our own value to determine which tag we use for the form manager filters.
 
 ### Overriding pages
 Within the Form Manager, all of the pages can be overridden and replaced with an extended version of your own. This allows you to provide your own UI around some of the pages within the Form Builder. Overriding a page simply requires that you create a component that extends one of the Base components, and then register it within the ```forChild``` method when you mount the module. For example, lets say you wish to change the Form Index page. You can provide the following code.
