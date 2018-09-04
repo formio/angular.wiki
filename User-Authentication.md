@@ -110,7 +110,7 @@ import { MainComponent } from './main';
     RouterModule.forRoot([
       {
         path: 'auth',
-        loadChildren: './auth.module#AuthModule'
+        loadChildren: () => AuthModule
       }
     ])
   ],
