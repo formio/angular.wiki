@@ -419,4 +419,28 @@ The following events are provided.
         <td>(invalid)</td>
         <td>Called when the form is invalid.</td>
     </tr>
+    <tr>
+        <td>(nextPage)</td>
+        <td>Called when the form is in Wizard mode and goes to the next page.</td>
+    </tr>
+    <tr>
+        <td>(prevPage)</td>
+        <td>Called when the form is in Wizard mode and goes to the previous page.</td>
+    </tr>
+    <tr>
+        <td>(customEvent)</td>
+        <td>Called when the form contains a Button configured with a custom event and is pressed.</td>
+    </tr>
+    <tr>
+        <td>(errorChange)</td>
+        <td>Called when the form errors change.</td>
+    </tr>
+    <tr>
+        <td>(formLoad)</td>
+        <td>Called when the form is done loading.</td>
+    </tr>
+    <tr>
+        <td>(ready)</td>
+        <td>Called when the form renderer is ready. This returns the Form instance object to the callback function.</td>
+    </tr>
 </table>
