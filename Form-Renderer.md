@@ -163,32 +163,64 @@ The following inputs are accepted.
     <thead>
         <tr>
         <th>Name</th>
+        <th>Type</th>
         <th>Description</th>
         </tr>
     </thead>
     <tr>
         <td>src</td>
+        <td>String</td>
         <td>To set the source URL of the form (or submission) to be rendered. Example: <code>src="https://examples.form.io/example"</code></td>
     </tr>
     <tr>
         <td>form</td>
+        <td>Object</td>
         <td>To render the JSON schema of a form. Example: <code>[form]='{"components":[...]}'</code></td>
     </tr>
     <tr>
+        <td>url</td>
+        <td>String</td>
+        <td>This is a way to passively provide the form URL to the renderer without it submitting data to that url. This is different than "src" in that if you provide your Form API url, it will not submit data to this url. This is commonly used in conjunction with the "form" attribute, where you also need to allow for File uploads (since they require an API call to the form url).</td>
+    </tr>
+    <tr>
         <td>submission</td>
+        <td>Object</td>
         <td>The submission JSON to pre-poulate the form. Example: <code>[submission]='{"data": {"name": "Joe Smith"}}'</code></td>
     </tr>
     <tr>
         <td>refresh</td>
+        <td>EventEmitter<FormioRefreshValue></td>
         <td>This allows you to refresh the form or the submission that is rendered within the renderer. See the section on Updating form and submissions below.</td>
     </tr>
     <tr>
         <td>service</td>
+        <td>FormioService</td>
         <td>Your own instance of the <a href="https://github.com/formio/angular-formio/blob/master/src/formio.service.ts">FormioService</a> object to perform the requests.</td>
     </tr>
     <tr>
         <td>readOnly</td>
+        <td>Boolean</td>
         <td>Make the form (and submission) read only. Great for when you are rendering a previous submission that should not be editable.</td>
+    </tr>
+    <tr>
+        <td>viewOnly</td>
+        <td>Boolean</td>
+        <td>Show the form in "viewOnly" mode, where it does not show a form, but rather a view only representation of a form + submission data.</td>
+    </tr>
+    <tr>
+        <td>hideComponents</td>
+        <td>Array<String></td>
+        <td>An array of components that you wish to hide once the form is done rendering.</td>
+    </tr>
+    <tr>
+        <td>hooks</td>
+        <td>Object</td>
+        <td>Used to provide "hooks" into the form renderer, such as a "beforeSubmit" hook to trigger when the form is submitting.</td>
+    </tr>
+    <tr>
+        <td>language</td>
+        <td>String</td>
+        <td>The language code you wish to show this rendered form in. Example: "us-en"</td>
     </tr>
     <tr>
         <td>options</td>
