@@ -142,8 +142,6 @@ import { MainComponent } from './main';
 export class AppModule {}
 ```
 
-If you are using Webpack, then you will probably also need to install ```es6-promise-loader``` and ```angular2-load-children-loader```. See the [Angular 2 Starter Kit](https://github.com/formio/angular-app-starterkit) application for an example of how this works with Webpack.
-
 Authentication Properties
 -------------------
 Once a user is authenticated into the system, they are then established within the Service provider along with other properties that you can use within your application. These properties are as follows.
