@@ -224,6 +224,7 @@ The following inputs are accepted.
     </tr>
     <tr>
         <td>options</td>
+        <td>Object</td>
         <td>A JSON object of the follwoing options.
             <table>
                 <tr>
