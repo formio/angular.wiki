@@ -58,3 +58,90 @@ You can now render the submissions of a form using the following code.
 })
 class MainComponent {}
 ```
+
+### Form Mode
+The Grid can also be used to display a list of forms by placing the grid in "form" mode like so.
+
+```
+<formio-grid src="https://myproject.form.io" [gridType]="form"></formio-grid>
+```
+
+### Inputs
+Here are a list of all inputs that the Grid module supports.
+
+<table>
+  <thead>
+    <tr>
+      <td>Property</td>
+      <td>Type</td>
+      <td>Description</td>
+    </tr>
+  </thead>
+  <tr>
+    <td>src</td>
+    <td>String</td>
+    <td>The API source of either the Project URL (for form grid modes) or the Form API url (for submission grid types)</td>
+  </tr>
+  <tr>
+    <td>query</td>
+    <td>Object</td>
+    <td>The URL query object (key-value pairs) to provide to the API url that is used to load the records</td>
+  </tr>
+  <tr>
+    <td>refresh</td>
+    <td>EventEmitter</td>
+    <td>Used to trigger the grid to refresh its records.</td>
+  </tr>
+  <tr>
+    <td>gridType</td>
+    <td>String</td>
+    <td>Sets the grid type. Either "form" or "submission". Defaults to "submission" if none provided.</td>
+  </tr>
+  <tr>
+    <td>components</td>
+    <td>Object</td>
+    <td>Allows you to provide your own custom GridHeader, GridRow, and GridFooter components to customize the behavior and UI of the grid.</td>
+  </tr>
+  <tr>
+    <td>formio</td>
+    <td>Formio</td>
+    <td>A Formio instance that provides an interface if you do not wish to have it created dynamically with the "src" parameter.</td>
+  </tr>
+  <tr>
+    <td>createText</td>
+    <td>String</td>
+    <td>The string to show for the "Create Form" text when displaying the grid in "form" mode.</td>
+  </tr>
+</table>
+
+### Outputs
+The following outputs are supported.
+
+<table>
+  <thead>
+    <tr>
+      <td>Property</td>
+      <td>Description</td>
+    </tr>
+  </thead>
+  <tr>
+    <td>select</td>
+    <td>Alias for "rowSelect". Called when the user has "selected" a row of the grid.</td>
+  </tr>
+  <tr>
+    <td>rowSelect</td>
+    <td>Called when the user has "selected" a row of the grid.</td>
+  </tr>
+  <tr>
+    <td>rowAction</td>
+    <td>Called when the user selects an "action" button within the row.</td>
+  </tr>
+  <tr>
+    <td>createItem</td>
+    <td>Called when someone clicks on the "create" button within the grid.</td>
+  </tr>
+  <tr>
+    <td>error</td>
+    <td>Called when an error occurs loading the grid.</td>
+  </tr>
+</table>
