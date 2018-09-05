@@ -37,7 +37,7 @@ import {
 export class EventModule {}
 ```
 
-This will register all of the CRUDI routes within the EventResource class so that they can be provided within the application.
+This will register all of the CRUDI routes within the EventModule class so that they can be provided within the application.
 
 Custom Resource Components
 --------------------
@@ -87,7 +87,7 @@ import { EventViewComponent } from './view/view.component';
     }}
   ]
 })
-export class EventResource {}
+export class EventModule {}
 ```
 Once you have done this, your View component will now be executed when the user visits the view page of the Event component.
 
@@ -219,7 +219,7 @@ For a full working example of how this works, take a look at the [Angular App St
 
 Working with AOT compiler
 --------------------
-By default, the dynamic routes will not compile with the AOT compiler. For this reason, you will need to declare the routes statically like the following which is the EventResource with the Activity resource mounted at a nested path.
+By default, the dynamic routes will not compile with the AOT compiler. For this reason, you will need to declare the routes statically like the following which is the EventModule with the Activity resource mounted at a nested path.
 
 ```ts
 import { NgModule } from '@angular/core';
