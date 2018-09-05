@@ -102,7 +102,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { FormioModule } from 'angular-formio';
 import { FormioAuthService, FormioAuthConfig } from 'angular-formio/auth';
 import { MainComponent } from './main';
-import { AuthModule } from './auth/auth.module';
 
 @NgModule({
   imports: [
@@ -111,7 +110,7 @@ import { AuthModule } from './auth/auth.module';
     RouterModule.forRoot([
       {
         path: 'auth',
-        loadChildren: () => AuthModule
+        loadChildren: './auth/auth.module#AuthModule'
       }
     ])
   ],
