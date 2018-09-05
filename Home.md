@@ -41,6 +41,10 @@ import { MainComponent } from './main';
 export class AppModule {}
 ```
 
+Demo Application
+----------
+To run a demo application that shows off all of the features of this library, you can check out the [Angular Demo Application](https://github.com/formio/angular-demo) repository, which is the code behind the hosted application @ [https://formio.github.io/angular-demo](https://formio.github.io/angular-demo)
+
 Application Starter Kit
 ----------
 For help in getting started using this library, we created the [angular-app-starterkit](https://github.com/formio/angular-app-starterkit) repository to help you get started with best practices with using Form.io within an Angular 2 application.
