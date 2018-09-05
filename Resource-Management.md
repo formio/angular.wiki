@@ -34,7 +34,7 @@ import {
     }}
   ]
 })
-export class EventResource {}
+export class EventModule {}
 ```
 
 This will register all of the CRUDI routes within the EventResource class so that they can be provided within the application.
@@ -113,7 +113,7 @@ import { MainComponent } from './main';
     RouterModule.forRoot([
       {
         path: 'event',
-        loadChildren: './event/event.module#EventResource'
+        loadChildren: './event/event.module#EventModule'
       }
     ])
   ],
@@ -170,7 +170,7 @@ import {
     }}
   ]
 })
-export class ActivityResource {}
+export class ActivityModule {}
 ```
 
 ***src/app/event/event.module.ts***
@@ -190,7 +190,7 @@ import {
 const eventResourceRoutes: Routes = FormioResourceRoutes();
 eventResourceRoutes[2].children.push({
   path: 'activity',
-  loadChildren: './activity/activity.module#ActivityResource'
+  loadChildren: './activity/activity.module#ActivityModule'
 });
 
 @NgModule({
@@ -210,7 +210,7 @@ eventResourceRoutes[2].children.push({
     }}
   ]
 })
-export class EventResource {}
+export class EventModule {}
 ```
 
 Notice in the Activity Resource declaration, that we provide the ```parents``` parameter to the ```FormioResourceConfig```. This is what establishes the hierarchy and tells the Activity resource to ensure that the Event resource is loaded and populated when filling out the forms and viewing the indexes.
@@ -293,9 +293,9 @@ import {
       }
   ]
 })
-export class EventResource { }
+export class EventModule { }
 ```
 
 Full Working Example
 -------------------
-For a full working application example of how this works, please take a look at the [Angular App Starterkit](https://github.com/formio/angular-app-starterkit) project.
+For a full working application example of how this works, please take a look at the [Angular Demo Application](https://github.com/formio/angular-demo) application.
