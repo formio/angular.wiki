@@ -49,17 +49,8 @@ ng g component event/view
 
 ***src/app/event/view/view.component.ts***
 ```ts
-import { NgModule, Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import {
-  FormioResource,
-  FormioResourceRoutes,
-  FormioResourceConfig,
-  FormioResourceViewComponent,
-  FormioResourceService
-} from 'angular-formio/resource';
-
+import { Component } from '@angular/core';
+import { FormioResourceViewComponent } from 'angular-formio/resource';
 @Component({
   templateUrl: './view.component.html',
 })
