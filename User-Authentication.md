@@ -48,6 +48,10 @@ Authentication Routes
 -----------------------------
 To provide some routes for your users to authenticate, it is first important to create a new module which will be used to serve as the landing page for your users when they login and register. To do this, we will create a new ```auth.module.ts``` which will contain the following code.
 
+```
+ng g module auth
+```
+
 **auth.module.ts**
 ```ts
 import { NgModule } from '@angular/core';
