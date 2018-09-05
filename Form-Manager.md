@@ -9,49 +9,80 @@ The Form Manager is a complete Form Manager application that can be embedded wit
  - Editing submissions
  - Deleting submissions.
 
-This manager application can be added to your application using the following declarations.
+This manager application can be added to your application by first creating a new FormManager module within your application.
+
+```
+ng g module form
+```
+
+Now, within the generated file, we can add the configurations for this manager as follows.
+
+***src/app/form/form.module.ts***
+```js
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { FormioGrid } from 'angular-formio/grid';
+import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
+import { IndexComponent } from './index/index.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormioGrid,
+    FormManagerModule,
+    RouterModule.forChild(FormManagerRoutes())
+  ],
+  declarations: [],
+  providers: [
+    FormManagerService,
+    {provide: FormManagerConfig, useValue: {
+      tag: 'common'
+    }}
+  ]
+})
+export class FormModule { }
+```
+Notice we need to provide the ***FormManagerService*** along with the ***FormManagerConfig*** which we can provide our own value to determine which tag we use for the form manager filters.
+
+### Mounting the Form Manager
+Now that we have a module, we can mount this form manager within our application using the following lazy loaded route configuration.
 
 ```js
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FormManagerModule, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
 
 @NgModule({
   imports: [
     RouterModule.forRoot([
       {
-        path: 'forms',
-        loadChildren: () => FormManagerModule.forChild()
+        path: 'form',
+        loadChildren: './form/form.module#FormModule'
       }
     ])
-  ],
-  providers: [
-    FormManagerService,
-    {provide: FormManagerConfig, useValue: {
-      tag: 'common'
-    }},
   ]
 })
 export class MyModule {}
 ```
 
-Notice we provide no only the lazy loaded ***FormManagerModule***, but we also need to provide the ***FormManagerService*** along with the ***FormManagerConfig*** which we can provide our own value to determine which tag we use for the form manager filters.
-
 ### Overriding pages
-Within the Form Manager, all of the pages can be overridden and replaced with an extended version of your own. This allows you to provide your own UI around some of the pages within the Form Builder. Overriding a page simply requires that you create a component that extends one of the Base components, and then register it within the ```forChild``` method when you mount the module. For example, lets say you wish to change the Form Index page. You can provide the following code.
+Within the Form Manager, all of the pages can be overridden and replaced with an extended version of your own. This allows you to provide your own UI around some of the pages within the Form Builder. For example, lets say you wish to change the Form Index page. You can provide the following code.
 
-***formindex.component.ts***
+```
+ng g component form/index
+```
+
+***app/src/form/index/index.component.ts***
 ```js
 import { Component } from '@angular/core';
 import { FormManagerIndexComponent } from 'angular-formio/manager';
-
 @Component({
-  templateUrl: './formindex.component.html'
+  templateUrl: './index.component.html'
 })
-export class DemoFormManagerIndexComponent extends FormManagerIndexComponent {}
+export class IndexComponent extends FormManagerIndexComponent {}
 ```
 
-***formindex.component.html***
+***index.component.html***
 ```html
 <h3>My own custom heading here!</h3>
 <formio-grid
@@ -65,25 +96,35 @@ export class DemoFormManagerIndexComponent extends FormManagerIndexComponent {}
 ></formio-grid>
 ```
 
+***src/app/form/form.module.ts***
 ```js
 import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { FormManagerModule, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
-import { DemoFormManagerIndexComponent } from './formindex.component';
+import { FormioGrid } from 'angular-formio/grid';
+import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
+import { IndexComponent } from './index/index.component';
 
 @NgModule({
   imports: [
-    RouterModule.forRoot([
-      {
-        path: 'forms',
-        loadChildren: () => FormManagerModule.forChild({
-          formIndex: DemoFormManagerIndexComponent
-        })
-      }
-    ])
+    CommonModule,
+    FormioGrid,
+    FormManagerModule,
+    RouterModule.forChild(FormManagerRoutes({
+      formIndex: IndexComponent
+    }))
+  ],
+  declarations: [
+    IndexComponent
+  ],
+  providers: [
+    FormManagerService,
+    {provide: FormManagerConfig, useValue: {
+      tag: 'common'
+    }}
   ]
 })
-export class MyModule {}
+export class FormModule { }
 ```
 
 Here is a list of all of the components that can be overridden in the way described above.
