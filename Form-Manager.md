@@ -193,3 +193,6 @@ Here is a list of all of the components that can be overridden in the way descri
     <td>The submission delete page shown when you are deleting a submission.</td>
   </tr>
 </table>
+
+### Working example
+For a working example of how this works, please check out the [Angular Demo Application](https://github.com/formio/angular-demo)
