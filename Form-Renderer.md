@@ -444,3 +444,13 @@ The following events are provided.
         <td>Called when the form renderer is ready. This returns the Form instance object to the callback function.</td>
     </tr>
 </table>
+
+Custom Components
+--------------------
+The Form.io renderer also provides a way to introduce your own custom components within the renderer / builder. To see an example of how this works, please take a look at the [Angular Demo](https://github.com/formio/angular-demo) application. This application introduces the **CheckMatrix** component which can be seen @ https://github.com/formio/angular-demo/blob/master/src/app/components/CheckMatrix.js.
+
+To register this component, you simply need to add the following to your main **app.module.ts** file.
+
+```ts
+import from './CheckMatrix';
+```
