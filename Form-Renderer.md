@@ -452,5 +452,5 @@ The Form.io renderer also provides a way to introduce your own custom components
 To register this component, you simply need to add the following to your main **app.module.ts** file.
 
 ```ts
-import from './CheckMatrix';
+import './CheckMatrix';
 ```
