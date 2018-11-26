@@ -101,7 +101,7 @@ import { IndexComponent } from './index/index.component';
     FormManagerService,
     {provide: FormManagerConfig, useValue: {
       tag: 'common',
-      enableSearch: true
+      includeSearch: true
     }}
   ]
 })
