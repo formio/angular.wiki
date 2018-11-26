@@ -45,6 +45,69 @@ export class FormModule { }
 ```
 Notice we need to provide the ***FormManagerService*** along with the ***FormManagerConfig*** which we can provide our own value to determine which tag we use for the form manager filters.
 
+### Configurations
+There are a few configurations that can be introduced to the Form Manager that will enable the following special features to the Form Manager
+
+#### Save Draft
+This feature enables the ability for end users to have their form submissions saved as they are filling them out, so that they can leave and return and the submission picks up where they left off.
+
+```js
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { FormioGrid } from 'angular-formio/grid';
+import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
+import { IndexComponent } from './index/index.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormioGrid,
+    FormManagerModule,
+    RouterModule.forChild(FormManagerRoutes())
+  ],
+  declarations: [],
+  providers: [
+    FormManagerService,
+    {provide: FormManagerConfig, useValue: {
+      tag: 'common',
+      saveDraft: true
+    }}
+  ]
+})
+export class FormModule { }
+```
+
+#### Enable Form Search
+This feature will enable a search capability within the form list view so that you can easily search the forms within the list.
+
+```js
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { FormioGrid } from 'angular-formio/grid';
+import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
+import { IndexComponent } from './index/index.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormioGrid,
+    FormManagerModule,
+    RouterModule.forChild(FormManagerRoutes())
+  ],
+  declarations: [],
+  providers: [
+    FormManagerService,
+    {provide: FormManagerConfig, useValue: {
+      tag: 'common',
+      enableSearch: true
+    }}
+  ]
+})
+export class FormModule { }
+```
+
 ### Mounting the Form Manager
 Now that we have a module, we can mount this form manager within our application using the following lazy loaded route configuration.
 
