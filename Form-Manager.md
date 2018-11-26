@@ -48,7 +48,7 @@ Notice we need to provide the ***FormManagerService*** along with the ***FormMan
 ### Configurations
 There are a few configurations that can be introduced to the Form Manager that will enable the following special features to the Form Manager
 
-#### Save Draft
+#### Submission Drafts
 This feature enables the ability for end users to have their form submissions saved as they are filling them out, so that they can leave and return and the submission picks up where they left off.
 
 ```js
