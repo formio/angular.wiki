@@ -32,12 +32,6 @@ import { MainComponent } from './main';
 export class AppModule {}
 ```
 
-Also you need to add the next line to the end of your ```polyfills.ts``` file:
-
-```ts
-(window as any).global = window;
-```
-
 Rendering
 ---------
 Once you have the module installed, you can now include the ```<formio>``` directive within your Modules template like the following.
