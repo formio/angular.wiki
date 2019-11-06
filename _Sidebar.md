@@ -6,3 +6,4 @@
   * [Resource Management](https://github.com/formio/angular-formio/wiki/Resource-Management)
   * [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
   * [Translations](https://github.com/formio/angular-formio/wiki/Translations)
+  * [Custom Components with Angular Elements](https://github.com/formio/angular-formio/wiki/Custom-Components-with-Angular-Elements)
