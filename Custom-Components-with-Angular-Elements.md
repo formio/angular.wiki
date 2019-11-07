@@ -171,6 +171,23 @@ Validations are bound to the component as well, similar to the Custom Options. E
 
 Please note that if you define more validations on top of the default ones, and you want formio to process those, you need to define those in the  `COMPONENT_OPTIONS` like: `extraValidators: ['min']` as well.
 
+## Lifecycle of the component
+As the Angular Lifecycle Hooks (e.g. `ngOnInit()`) take care of the internal rendering state, you can't expect all inputs being populated with the proper value during the init hooks as the Elements are existing inside an "external" library - inside formio which may assign the options including the value asynchronously.
+
+If you need to process the value of the input, put the logic inside a setter. E.g. if you want to coerce the input value as number:
+```js
+import { coerceNumberProperty } from '@angular/cdk/coercion';
+
+private _value: number;
+@Input()
+public set value(v: number | string) {
+  this._value = coerceNumberProperty(v, undefined);
+}
+public get value(): number | string {
+  return this._value;
+}
+```
+
 ## Register a single class as Custom Component
 If you don't want to register an Angular Component as you want to implement the logic in a simple class, take a look at the CheckMatrix example: https://github.com/formio/angular-demo/blob/master/src/app/components/CheckMatrix.js
 
