@@ -192,3 +192,9 @@ public get value(): number | string {
 If you don't want to register an Angular Component as you want to implement the logic in a simple class, take a look at the CheckMatrix example: https://github.com/formio/angular-demo/blob/master/src/app/components/CheckMatrix.js
 
 Please remember that the `Formio.registerComponent` method is not available in TypeScript environment due to typings limitations, call the `Components.addComponent` method instead.
+
+```js
+import { Components } from 'angular-formio';
+
+Components.setComponent('separator', SeparatorComponent);
+```
