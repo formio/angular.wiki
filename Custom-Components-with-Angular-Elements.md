@@ -39,7 +39,7 @@ export class RatingWrapperComponent implements FormioCustomComponent<number> {
 }
 ```
 
-The `value` input stores the value of the field. The `valueChange` output should be called upon value update, but please not that's only a change trigger event, the `formio` framework reads the value from the `value` field. So a value update may look like the following:
+The `value` input stores the value of the field. The `valueChange` output should be called upon value update, but please note that's only a change triggering event, the `formio` framework reads the value from the `value` field. So a value update may look like the following:
 ```js
 updateValue(payload: number) {
   this.value = payload; // Should be updated first
@@ -69,6 +69,14 @@ const COMPONENT_OPTIONS: FormioCustomComponentInfo = {
   title: 'Rating', // Title of the component
   group: 'basic', // Build Group
   icon: 'fa fa-star', // Icon
+//  template: 'input', // Optional: define a template for the element. Default: input
+//  changeEvent: 'valueChange', // Optional: define the changeEvent when the formio updates the value in the state. Default: 'valueChange',
+//  editForm: Components.components.textfield.editForm, // Optional: define the editForm of the field. Default: the editForm of a textfield
+//  documentation: '', // Optional: define the documentation of the field
+//  weight: 0, // Optional: define the weight in the builder group
+//  schema: {}, // Optional: define extra default schema for the field
+//  extraValidators: [], // Optional: define extra validators  for the field
+//  emptyValue: null, // Optional: the emptyValue of the field
 };
 
 export function registerRatingComponent(injector: Injector) {
@@ -85,6 +93,83 @@ export class AppModule {
   }
 }
 ```
+
+## Options
+You may want to customize your custom field via the `editForm`. You can reach the options defined there via `@Input()` as the following:
+
+### Default Options
+The standard options defined for inputs (e.g. the `placeholder`) are bound as attributes so you can reach those in the component thanks to Angular Elements (e.g. `@Input() placeholder: string`).
+
+### Custom Options
+Due to performance reasons not all the options are bound to the component. If you want to define a custom option in the `editForm`, you can do as the following:
+```js
+{ key: 'customOptions.myOption', [rest of the field definition] }
+```
+And the `customOptions` defined there will be bound flattened, e.g. `@Input() myOption: string`.
+
+For Custom Options you may need to create your own `editForm` (from scratch or extend an existing one) and define in the `COMPONENT_OPTIONS` described above. You can define fields there following the default schema. :Please remember to put `customOptions` in the key of the fields.:
+
+E.g.
+```js
+export function minimalEditForm() {
+  return {
+    components: [
+      { key: 'type', type: 'hidden' },
+      {
+        weight: 0,
+        type: 'textfield',
+        input: true,
+        key: 'label',
+        label: 'Label',
+        placeholder: 'Label',
+        validate: {
+          required: true,
+        },
+      },
+      {
+        weight: 10,
+        type: 'textfield',
+        input: true,
+        key: 'key',
+        label: 'Field Code',
+        placeholder: 'Field Code',
+        tooltip: 'The code/key/ID/name of the field.',
+        validate: {
+          required: true,
+          maxLength: 128,
+          pattern: '[A-Za-z]\\w*',
+          patternMessage:
+            'The property name must only contain alphanumeric characters, underscores and should only be started by any letter character.',
+        },
+      },
+      {
+        weight: 20,
+        type: 'textfield',
+        input: true,
+        key: 'customOptions.myOption',
+        label: 'My Custom Option',
+        placeholder: 'My Custom Option',
+        validate: {
+          required: true,
+        },
+      },
+    ],
+  };
+}
+```
+and
+```js
+const COMPONENT_OPTIONS: FormioCustomComponentInfo = {
+  [...]
+  editForm: minimalEditForm,
+  [...]
+};
+```
+
+### Validations
+Validations are bound to the component as well, similar to the Custom Options. E.g. if you define `validate.required` and `validate.min` you can reach those as `@Input() required: boolean;` and `@Input() min: number;`.
+
+Please note that if you define more validations on top of the default ones, and you want formio to process those, you need to define those in the  `COMPONENT_OPTIONS` like: `extraValidators: ['min']` as well.
 
 ## Register a single class as Custom Component
 If you don't want to register an Angular Component as you want to implement the logic in a simple class, take a look at the CheckMatrix example: https://github.com/formio/angular-demo/blob/master/src/app/components/CheckMatrix.js
