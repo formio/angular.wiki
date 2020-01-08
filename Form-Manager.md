@@ -24,7 +24,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormioGrid } from 'angular-formio/grid';
 import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
-import { IndexComponent } from './index/index.component';
 
 @NgModule({
   imports: [
