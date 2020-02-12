@@ -1,3 +1,5 @@
+**NOTE: This is a community contributed feature to this module. Form.io company does not provide support for this feature.**
+
 Starting from `angular-formio` `v4.3.0` you can register an Angular component as a formio field. It uses the `@angular/elements` in the background, so that package is required as peer dependency.
 
 ## Setup
