@@ -4,6 +4,12 @@
 
 Starting from `angular-formio` `v4.3.0` you can register an Angular component as a formio field. It uses the `@angular/elements` in the background, so that package is required as peer dependency.
 
+## Example
+
+Live: https://angular-formio-custom-demo.netlify.com/
+
+Setup: https://github.com/merobal/angular-formio-custom-demo/commit/e1522a6dae006b8994ec79deddcaf010c2b11fd2
+
 ## Setup
 
 The following setup is tested with desktop Angular app created via Angular CLI. If you use different environment (e.g. Ionic) you may need to setup things differently.
