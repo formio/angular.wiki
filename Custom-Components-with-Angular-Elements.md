@@ -1,8 +1,12 @@
 **NOTE: This is a community contributed feature to this module. Form.io company does not provide support for this feature.**
 
+**If you have any questions, create a new issue in this repo by choosing "Custom Components Support Request".**
+
 Starting from `angular-formio` `v4.3.0` you can register an Angular component as a formio field. It uses the `@angular/elements` in the background, so that package is required as peer dependency.
 
 ## Setup
+
+The following setup is tested with desktop Angular app created via Angular CLI. If you use different environment (e.g. Ionic) you may need to setup things differently.
 
 ### Polyfills
 `@webcomponents/custom-elements` package is required.
@@ -79,6 +83,7 @@ const COMPONENT_OPTIONS: FormioCustomComponentInfo = {
 //  schema: {}, // Optional: define extra default schema for the field
 //  extraValidators: [], // Optional: define extra validators  for the field
 //  emptyValue: null, // Optional: the emptyValue of the field
+//  fieldOptions: ['values'], // Optional: explicit field options to get as `Input` from the schema (may edited by the editForm)
 };
 
 export function registerRatingComponent(injector: Injector) {
@@ -102,8 +107,11 @@ You may want to customize your custom field via the `editForm`. You can reach th
 ### Default Options
 The standard options defined for inputs (e.g. the `placeholder`) are bound as attributes so you can reach those in the component thanks to Angular Elements (e.g. `@Input() placeholder: string`).
 
-### Custom Options
-Due to performance reasons not all the options are bound to the component. If you want to define a custom option in the `editForm`, you can do as the following:
+### Explicit Options
+Due to performance reasons not all the options are bound to the component. If you want to reach fields from the schema, define in the `fieldOptions` array at the field registration.
+
+### Implicit Custom Options
+If you want to define a custom option in the `editForm`, you can do as the following:
 ```js
 { key: 'customOptions.myOption', [rest of the field definition] }
 ```
@@ -191,12 +199,41 @@ public get value(): number | string {
 ```
 
 ## Register a single class as Custom Component
-If you don't want to register an Angular Component as you want to implement the logic in a simple class, take a look at the CheckMatrix example: https://github.com/formio/angular-demo/blob/master/src/app/components/CheckMatrix.js
+If you don't want to register an Angular Component as you want to implement the logic in a simple JavaScript-based class, take a look at the CheckMatrix example: https://github.com/formio/angular-demo/blob/master/src/app/components/CheckMatrix.js
 
 Please remember that the `Formio.registerComponent` method is not available in TypeScript environment due to typings limitations, call the `Components.addComponent` method instead.
+
+Example of registering a component with custom class:
 
 ```js
 import { Components } from 'angular-formio';
 
 Components.setComponent('separator', SeparatorComponent);
 ```
+
+## FAQ
+### How can I emit an event (e.g. trigger submission) inside from the Custom Component?
+
+Inside the Custom Angular Component, implement as the following:
+
+```js
+@Output()
+formioEvent = new EventEmitter<FormioEvent>();
+```
+
+And emit an event like:
+
+```js
+this.formioEvent.emit({ eventName: 'submitButton', data: { state: 'submitted' } });
+```
+
+See details: https://github.com/formio/angular-formio/pull/443
+
+### How can I create a new Template for Custom Components?
+
+See details: https://github.com/formio/angular-formio/issues/442#issuecomment-574263404
+
+## Support
+This feature is contributed by [Merobal](https://github.com/merobal) with support of [CodingSans](https://codingsans.com).
+
+If you have any questions, create a new issue in this repo by choosing "Custom Components Support Request".
