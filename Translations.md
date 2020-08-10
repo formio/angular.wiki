@@ -14,7 +14,7 @@ declare global {
 
 @Component({
   selector: 'app-index',
-  template: '<div id="formio"></div>'
+  template: '<formio [src]="formURL" [renderOptions]="renderOptions"></formio>'
 })
 
 export class IndexComponent implements OnInit {
@@ -22,48 +22,29 @@ export class IndexComponent implements OnInit {
   
   constructor() {
     this.formURL = 'https://wzddkgsfhfvtlmv.form.io/translations';
-  }
-
-ngOnInit() {
-    createForm(document.getElementById('formio'), this.formURL, {
-      language: 'en',  i18n: { 'en': { Submit: 'Complete' } }
-    }).then(function(form) {
-      window.setLanguage = function (lang) {
-        form.language = lang;
-      };
-
-      form.i18next.options.resources.es = {
-        translation : {
-          'Submit' : 'Enviar',
-          'Language' : 'Idioma',
-          'Your Name' : 'Tu nombre',
-          'Translations' : 'Traducciones',
-          'Must Match Other Field' : 'Debe coincidir con otro campo',
-          'Unique Email Address' : 'Dirección de correo electrónico única',
-          'Please correct all errors before submitting.' : 'Por favor, corrija todos los errores antes de enviar.',
-          'Matching Text Field' : 'Campo de texto coincidente',
-          'Confirm Text Field' : 'Confirmar campo de texto',
-          required : '{{field}} es requerido.',
-          invalid_email: '{{field}} debe ser un correo electrónico válido.',
-          error : 'Por favor, corrija los siguientes errores antes de enviar.'
+    this.renderOptions = {
+      language: 'sp',
+      i18n: {
+        sp: {
+          'First Name': 'Nombre de pila',
+          'Last Name': 'Apellido',
+          'Enter your first name': 'Ponga su primer nombre',
+          'Enter your last name': 'Introduce tu apellido',
+          'How would you rate the Form.io platform?': '¿Cómo calificaría la plataforma Form.io?',
+          'How was Customer Support?': '¿Cómo fue el servicio de atención al cliente?',
+          'Overall Experience?': '¿Experiencia general?',
+          Survey: 'Encuesta',
+          Excellent: 'Excelente',
+          Great: 'Estupendo',
+          Good: 'Bueno',
+          Average: 'Promedio',
+          Poor: 'Pobre',
+          'Submit': 'Enviar'
         }
-      };
-
-      form.on('makeEnglish', function () {
-        window.setLanguage('en');
-      });
-
-      form.on('makeSpanish', function () {
-        window.setLanguage('es');
-      });
-    });
+      }
+    };
   }
 }
-```
-Alternatively, users can set the language based on the operator’s browser settings.
-
-```ts
-form.language = window.navigator.language.substring(0, 2);
 ```
 
 ## Form Defaults
