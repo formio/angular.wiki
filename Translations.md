@@ -6,11 +6,6 @@ Either launch an existing Angular 2+ application or create a new Angular project
 **example.component.ts**
 ```ts
 import { Component, OnInit } from '@angular/core';
-import { createForm } from 'formiojs';
-
-declare global {
-  interface Window { setLanguage: any; }
-}
 
 @Component({
   selector: 'app-index',
