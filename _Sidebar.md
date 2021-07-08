@@ -4,6 +4,6 @@
   * [Form Manager](https://github.com/formio/angular-formio/wiki/Form-Manager)
   * [User Authentication](https://github.com/formio/angular-formio/wiki/User-Authentication)
   * [Resource Management](https://github.com/formio/angular-formio/wiki/Resource-Management)
-  * [Data Table](https://github.com/formio/angular-formio/wiki/Data-Table)
+  * [Submission Table](https://github.com/formio/angular-formio/wiki/Submission-Table)
   * [Translations](https://github.com/formio/angular-formio/wiki/Translations)
   * [Custom Components with Angular Elements](https://github.com/formio/angular-formio/wiki/Custom-Components-with-Angular-Elements)
