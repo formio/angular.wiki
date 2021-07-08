@@ -8,7 +8,7 @@ and it will render like the following.
 
 Installing
 ----------
-To add the **DataGrid** to your project, you simply need to include it and add it to your module like so.
+To add the **Submission Table** to your project, you simply need to include it and add it to your module like so.
 
 ```ts
 import { NgModule, Component } from '@angular/core';
