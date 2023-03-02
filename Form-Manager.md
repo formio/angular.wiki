@@ -22,8 +22,8 @@ Now, within the generated file, we can add the configurations for this manager a
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { FormioGrid } from 'angular-formio/grid';
-import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
+import { FormioGrid } from '@formio/angular/grid';
+import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from '@formio/angular/manager';
 
 @NgModule({
   imports: [
@@ -54,8 +54,8 @@ This feature enables the ability for end users to have their form submissions sa
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { FormioGrid } from 'angular-formio/grid';
-import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from 'angular-formio/manager';
+import { FormioGrid } from '@formio/angular/grid';
+import { FormManagerModule, FormManagerRoutes, FormManagerService, FormManagerConfig } from '@formio/angular/manager';
 import { IndexComponent } from './index/index.component';
 
 @NgModule({
@@ -119,7 +119,7 @@ import { RouterModule } from '@angular/router';
     RouterModule.forRoot([
       {
         path: 'form',
-        loadChildren: './form/form.module#FormModule'
+        loadChildren: () => import('./form/form.module').then(m => m.FormModule)
       }
     ])
   ]
