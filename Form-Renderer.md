@@ -219,7 +219,7 @@ The following inputs are accepted.
     <tr>
         <td>options</td>
         <td>Object</td>
-        <td>A JSON object of the follwoing options.
+        <td>A JSON object of the following options.
             <table>
                 <tr>
                     <td>hooks</td>
