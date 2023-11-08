@@ -1,5 +1,5 @@
-** IMPORTANT NOTE: This feature is only available in the 5.x version of the Angular renderer and below. As of version 6.0, this
-feature will be officially deprecated. If you wish to still use this concept, you will need to copy the source code provided @ https://github.com/formio/angular/tree/5.5.x/projects/angular-formio/src/custom-component into your own application where it can be integrated within your own application. **
+**IMPORTANT NOTE: This feature is only available in the 5.x version of the Angular renderer and below. As of version 6.0, this**
+**feature will be officially deprecated. If you wish to still use this concept, you will need to copy the source code provided @ https://github.com/formio/angular/tree/5.5.x/projects/angular-formio/src/custom-component into your own application where it can be integrated within your own application.**
 
 **NOTE: This is a community contributed feature to this module. Form.io company does not provide support for this feature.**
 
