@@ -183,8 +183,8 @@ The following inputs are accepted.
     </tr>
     <tr>
         <td>refresh</td>
-        <td>EventEmitter<FormioRefreshValue></td>
-        <td>This allows you to refresh the form or the submission that is rendered within the renderer. See the section on Updating form and submissions below.</td>
+        <td>EventEmitter&lt;Any&gt;</td>
+        <td>This allows you to refresh the form or the submission that is rendered within the renderer. EventEmitter must be type <b>Any</b>. See the section on Updating form and submissions below.</td>
     </tr>
     <tr>
         <td>service</td>
