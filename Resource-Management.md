@@ -138,11 +138,7 @@ export class AppModule {}
 
 Nested (hierarchical) Resources
 -------------------
-Within this library, you can also created Nested, or Hierarchical Resources. This is useful if you wish to have some resources be the child of other resources. An example of this would be if you were creating an Event management system, you may wish to have Activities available for that Event. You would, therefore, create an Event Resource within Form.io, and then Create an Activity resource that has the Event Resource Field that points to its parent. If you wish to create a project with this configuration, then you can go to https://portal.form.io, and use this project.json as your template when creating your project.
-
-https://github.com/formio/angular-app-starterkit/blob/master/src/project.json
-
-Once you have that project created, you can now establish the nesting of resources by first creating the Event resource as well as the Activity resource.
+Within this library, you can also created Nested, or Hierarchical Resources. This is useful if you wish to have some resources be the child of other resources. An example of this would be if you were creating an Event management system, you may wish to have Activities available for that Event. You would, therefore, create an Event Resource within Form.io, and then Create an Activity resource that has the Event Resource Field that points to its parent. Once you have that project created, you can now establish the nesting of resources by first creating the Event resource as well as the Activity resource.
 
 ```
 ng g module event/activity
