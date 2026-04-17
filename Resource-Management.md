@@ -18,7 +18,7 @@ import {
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService
-} from 'angular-formio/resource';
+} from '@formio/angular/resource';
 
 @NgModule({
   imports: [
@@ -28,10 +28,13 @@ import {
   ],
   providers: [
     FormioResourceService,
-    {provide: FormioResourceConfig, useValue: {
-      name: 'event',
-      form: 'event'
-    }}
+    {
+      provide: FormioResourceConfig,
+      useValue: {
+        name: 'event',
+        form: 'event'
+      }
+    }
   ]
 })
 export class EventModule {}
@@ -50,7 +53,7 @@ ng g component event/view
 ***src/app/event/view/view.component.ts***
 ```ts
 import { Component } from '@angular/core';
-import { FormioResourceViewComponent } from 'angular-formio/resource';
+import { FormioResourceViewComponent } from '@formio/angular/resource';
 @Component({
   templateUrl: './view.component.html',
 })
@@ -67,7 +70,7 @@ import {
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService
-} from 'angular-formio/resource';
+} from '@formio/angular/resource';
 
 import { EventViewComponent } from './view/view.component';
 
@@ -81,10 +84,13 @@ import { EventViewComponent } from './view/view.component';
   ],
   providers: [
     FormioResourceService,
-    {provide: FormioResourceConfig, useValue: {
-      name: 'event',
-      form: 'event'
-    }}
+    {
+      provide: FormioResourceConfig,
+      useValue: {
+        name: 'event',
+        form: 'event'
+      }
+    }
   ]
 })
 export class EventModule {}
@@ -101,8 +107,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule, Routes } from '@angular/router';
-import { FormioModule } from 'angular-formio';
-import { FormioResources } from 'angular-formio/resource';
+import { FormioModule } from '@formio/angular';
+import { FormioResources } from '@formio/angular/resource';
 import { MainComponent } from './main';
 
 @NgModule({
@@ -113,7 +119,7 @@ import { MainComponent } from './main';
     RouterModule.forRoot([
       {
         path: 'event',
-        loadChildren: './event/event.module#EventModule'
+        loadChildren: () => import('./event/event.module').then(m => m.EventModule)
       }
     ])
   ],
@@ -147,13 +153,13 @@ ng g module event/activity
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
-import { FormioAppConfig } from 'angular-formio';
+import { FormioAppConfig } from '@formio/angular';
 import {
   FormioResource,
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService
-} from 'angular-formio/resource';
+} from '@formio/angular/resource';
 
 @NgModule({
   imports: [
@@ -163,11 +169,14 @@ import {
   ],
   providers: [
     FormioResourceService,
-    {provide: FormioResourceConfig, useValue: {
-      name: 'activity',
-      form: 'activity',
-      parents: ['event']
-    }}
+    {
+      provide: FormioResourceConfig,
+      useValue: {
+        name: 'activity',
+        form: 'activity',
+        parents: ['event']
+      }
+    }
   ]
 })
 export class ActivityModule {}
@@ -178,19 +187,19 @@ export class ActivityModule {}
 import { NgModule, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes, ActivatedRoute } from '@angular/router';
-import { FormioAppConfig } from 'angular-formio';
+import { FormioAppConfig } from '@formio/angular';
 import {
   FormioResourceModule,
   FormioResourceRoutes,
   FormioResourceConfig,
   FormioResourceService,
   FormioResourceComponent
-} from 'angular-formio/resource';
+} from '@formio/angular/resource';
 
 const eventResourceRoutes: Routes = FormioResourceRoutes();
 eventResourceRoutes[2].children.push({
   path: 'activity',
-  loadChildren: './activity/activity.module#ActivityModule'
+  loadChildren: () => import('./activity/activity.module').then(x => x.ActivityModule)
 });
 
 @NgModule({
@@ -204,10 +213,13 @@ eventResourceRoutes[2].children.push({
   ],
   providers: [
     FormioResourceService,
-    {provide: FormioResourceConfig, useValue: {
-      name: 'event',
-      form: 'event'
-    }}
+    {
+      provide: FormioResourceConfig,
+      useValue: {
+        name: 'event',
+        form: 'event'
+      }
+    }
   ]
 })
 export class EventModule {}
@@ -215,11 +227,11 @@ export class EventModule {}
 
 Notice in the Activity Resource declaration, that we provide the ```parents``` parameter to the ```FormioResourceConfig```. This is what establishes the hierarchy and tells the Activity resource to ensure that the Event resource is loaded and populated when filling out the forms and viewing the indexes.
 
-For a full working example of how this works, take a look at the [Angular App Starterkit](https://github.com/formio/angular-app-starterkit)
+For a full working example of how this works, take a look at the [Angular Demo](https://github.com/formio/angular-demo) and more specifically at the [Event Resource Example](https://github.com/formio/angular-demo/tree/master/src/app/event)
 
 Working with AOT compiler
 --------------------
-By default, the dynamic routes will not compile with the AOT compiler. For this reason, you will need to declare the routes statically like the following which is the EventModule with the Activity resource mounted at a nested path.
+By default, the dynamic routes will not compile with the AOT compiler. If you receive errors when using the 'dynamic' routes system, then you will need to declare the routes statically like the following which is the EventModule with the Activity resource mounted at a nested path.
 
 ```ts
 import { NgModule } from '@angular/core';
@@ -227,7 +239,7 @@ import { CommonModule } from '@angular/common';
 import { EventResourceComponent } from './resource/resource.component';
 import { EventViewComponent } from './view/view.component';
 import { RouterModule } from '@angular/router';
-import { FormioModule } from 'angular-formio';
+import { FormioModule } from '@formio/angular';
 import {
     FormioResource,
     FormioResourceConfig,
@@ -236,7 +248,7 @@ import {
     FormioResourceCreateComponent,
     FormioResourceEditComponent,
     FormioResourceDeleteComponent
-} from 'angular-formio/resource';
+} from '@formio/angular/resource';
 
 @NgModule({
   imports: [
@@ -275,7 +287,7 @@ import {
                 },
                 {
                     path: 'activity',
-                    loadChildren: './activity/activity.module#ActivityModule'
+                    loadChildren: import('./activity/activity.module').then(x => x.ActivityModule)
                 }
             ]
         }
